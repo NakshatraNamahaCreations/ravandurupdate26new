@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf5ea;
+  --foreground: #2a2119;
+
+  /* Brand */
+  --brand: #00241e;        /* deep green from the logo */
+  --brand-600: #0a3a30;
+  --brand-50: #eef3f0;
+  --accent: #e08a2c;       /* warm amber */
+  --accent-600: #c4741d;
+  --cream: #f6efe2;
+  --ink: #0d0b09;        /* header bar */
+  --bark: #3a2416;       /* warm dark brown for copy on cream */
+  --paper: #efe3cb;      /* aged parchment */
+  --paper-deep: #e4d3b0;  /* the sheet underneath, a shade deeper */
+  --wood: #3a2a23;       /* dark brown behind the parchment */
+  --maroon: #4a2e26;     /* footer band */
+  --mud: #744115;        /* the road in the village painting — used for the torn band */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-brand: var(--brand);
+  --color-brand-600: var(--brand-600);
+  --color-brand-50: var(--brand-50);
+  --color-accent: var(--accent);
+  --color-accent-600: var(--accent-600);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-bark: var(--bark);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-wood: var(--wood);
+  --color-maroon: var(--maroon);
+  --color-mud: var(--mud);
+  --font-sans: var(--font-lato);
+  --font-serif: var(--font-cormorant);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-lato), system-ui, sans-serif;
+}
+
+/* aged-paper sheet — generated texture, tinted and softened at the centre */
+.parchment,
+.parchment-deep {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 252, 244, 0.55), transparent 70%),
+    url("/parchment.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* the sheet the upper parchment tears away to reveal */
+.parchment-deep {
+  background-color: var(--paper-deep);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the torn band, coloured from the bottom edge of the village painting */
+.tear-band {
+  background: linear-gradient(to right, #836233 0.0%, #7d5a27 8.3%, #694e1b 16.7%, #4c3d14 25.0%, #483411 33.3%, #533811 41.7%, #814a19 50.0%, #844a17 58.3%, #7f4a1e 66.7%, #8c4c17 75.0%, #914f18 83.3%, #56310b 91.7%, #40290e 100.0%);
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes halo {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-only { animation: none !important; }
 }
