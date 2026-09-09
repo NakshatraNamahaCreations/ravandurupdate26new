@@ -96,9 +96,9 @@ export default function ProductShowcase() {
                       src={p.image}
                       alt={p.name}
                       width={p.width}
-                      height={918}
+                      height={p.height}
                       quality={95}
-                      priority={i === 0}
+                      loading={i === 0 ? "eager" : "lazy"}
                       className="h-full w-auto drop-shadow-[0_18px_30px_rgba(58,42,35,0.35)]"
                     />
                   </button>

@@ -27,11 +27,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
+    // Browser extensions add their own attributes to <html> and <body> before
+    // React hydrates, which React reports as a mismatch. This suppresses that
+    // for these two elements only — their children still report mismatches.
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${lato.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body suppressHydrationWarning className="flex min-h-full flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Flourish } from "@/components/ornaments";
+import { products } from "@/lib/products";
 
 const copy = {
   headline: ["From Our Village", "To Your Kitchen"],
@@ -56,18 +57,56 @@ function Copy({ overlay = false }) {
   );
 }
 
+/* The first three packs, standing in the mist above the copy. They share a common
+   baseline, the middle one stands tallest and slightly forward, and the outer two
+   lean away from it. Sized as a share of the artwork so the group keeps its place
+   in the cloud at any width. */
+function FloatingPacks({ overlay = false }) {
+  const pose = [
+    { tilt: "-rotate-2", size: overlay ? "h-[86%]" : "h-32 sm:h-40", z: "z-0" },
+    { tilt: "rotate-0", size: overlay ? "h-full" : "h-36 sm:h-48", z: "z-10" },
+    { tilt: "rotate-2", size: overlay ? "h-[86%]" : "h-32 sm:h-40", z: "z-0" },
+  ];
+
+  return (
+    <div
+      className={
+        overlay
+          ? "flex h-full items-end justify-center gap-[3%]"
+          : "flex items-end justify-center gap-2"
+      }
+    >
+      {products.slice(0, 3).map((p, i) => (
+        <Image
+          key={p.slug}
+          src={p.image}
+          alt={p.name}
+          width={p.width}
+          height={p.height}
+          sizes={overlay ? "13vw" : "30vw"}
+          className={`${pose[i].tilt} ${pose[i].size} ${pose[i].z} w-auto origin-bottom drop-shadow-[0_16px_20px_rgba(58,42,35,0.4)]`}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function VillageSection() {
   return (
     <section>
       {/* md+ : copy sits inside the painted cloud on the left of the artwork */}
       <div className="relative hidden aspect-[1672/941] w-full md:block">
         <Image
-          src="/village.png"
+          src="/village-2.png"
           alt="Ravanduru Special packets floating above a village lane at sunrise, a bullock cart on the path and the river beyond"
           fill
           sizes="100vw"
           className="object-cover"
         />
+        <div className="absolute top-[4%] left-[3%] h-[33%] w-[36%]">
+          <FloatingPacks overlay />
+        </div>
+
         <div className="absolute top-[47%] left-[5.5%] w-[40%]">
           <Copy overlay />
         </div>
@@ -77,7 +116,7 @@ export default function VillageSection() {
       <div className="md:hidden">
         <div className="relative aspect-[1672/941] w-full overflow-hidden">
           <Image
-            src="/village.png"
+            src="/village-2.png"
             alt="Ravanduru Special packets floating above a village lane at sunrise"
             fill
             sizes="100vw"
@@ -85,7 +124,10 @@ export default function VillageSection() {
           />
         </div>
         <div className="bg-cream px-4 py-10">
-          <Copy />
+          <FloatingPacks />
+          <div className="mt-8">
+            <Copy />
+          </div>
         </div>
       </div>
     </section>

@@ -1,87 +1,75 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MortarIcon, PotIcon, SprigIcon } from "@/components/icons";
-import { Flourish, TornEdge } from "@/components/ornaments";
+import { FloralSpray } from "@/components/ornaments";
 
-const features = [
-  {
-    Icon: MortarIcon,
-    title: "Traditional Recipes",
-    text: "Passed down through generations",
-  },
-  {
-    Icon: SprigIcon,
-    title: "Natural Ingredients",
-    text: "Sourced from farms we trust",
-  },
-  {
-    Icon: PotIcon,
-    title: "Made in Small Batches",
-    text: "Because quality takes time",
-  },
-];
 
 export default function AjjiSection() {
   return (
-    <section className="tear-band relative">
-      <div className="parchment relative overflow-hidden">
-        <TornEdge side="top" />
+    <section className="relative overflow-hidden bg-ajji-brown">
+      {/* The paper is cropped to start exactly at its brushed edge and anchored to
+          the right, so that edge always lands at the same point across the page —
+          whatever the section's height. The brown behind it is the section itself. */}
+      <div className="absolute inset-y-0 right-0 hidden w-[52%] overflow-hidden md:block lg:w-[47%]">
+        <Image
+          src="/ajji-paper.png"
+          alt=""
+          aria-hidden
+          fill
+          sizes="(min-width: 1024px) 47vw, 52vw"
+          className="object-cover object-left"
+        />
+      </div>
 
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:py-28 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
-          {/* portrait */}
-          <div className="lg:col-span-3">
-            <div className="relative mx-auto aspect-[1010/1080] w-60 drop-shadow-[0_12px_22px_rgba(58,42,35,0.3)] sm:w-72 lg:mx-0 lg:w-full">
-              <Image
-                src="/ajji-cutout.png"
-                alt="Ajji, the grandmother whose recipes Ravanduru Stores is built on"
-                fill
-                sizes="(min-width: 1024px) 24vw, 18rem"
-                className="object-contain"
-              />
-            </div>
+      {/* floral spray resting in the corner of the brown field */}
+      <FloralSpray className="pointer-events-none absolute bottom-6 left-4 w-64 text-ajji-cream/30 sm:left-8 sm:w-80 lg:w-96" />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pt-20 pb-32 sm:pt-24 sm:pb-36 md:grid-cols-2 md:gap-8 lg:gap-10 lg:px-8">
+        {/* her story */}
+        <div className="max-md:text-center">
+          <p className="font-serif text-3xl font-bold tracking-wide text-accent sm:text-4xl">
+            Meet Ajji
+          </p>
+
+          <h2 className="mt-4 inline-block bg-ajji-cream px-4 py-2 font-serif text-2xl leading-tight font-semibold text-wood sm:text-3xl lg:text-4xl">
+            The Heart Behind Every Recipe
+          </h2>
+
+          <div className="mt-6 space-y-5 text-ajji-cream/85 sm:text-lg">
+            <p>To us, our Ajji was never just an excellent cook.</p>
+            <p>
+              She was the keeper of traditions, the storyteller of our childhood,
+              and the quiet guardian of recipes that were shaped by seasons,
+              family, and generations before her.
+            </p>
+            <p>
+              Every recipe at Ravanduru carries her patience, her wisdom, and the
+              belief that food should nourish not only the body, but also the
+              memories we create around it.
+            </p>
           </div>
 
-          {/* copy */}
-          <div className="text-center lg:col-span-3 lg:text-left">
-            <p className="font-serif text-2xl font-bold tracking-wide text-accent-600">
-              Meet Ajji
-            </p>
-            <h2 className="mt-2 font-serif text-3xl leading-tight font-semibold text-balance text-wood sm:text-4xl">
-              The Heart Behind Every Recipe
-            </h2>
-            <Flourish className="mt-4 w-44 text-accent-600/70 max-lg:mx-auto" />
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-wood/85 lg:mx-0">
-              Long before Ravanduru Stores existed, there was our Ajji. Her
-              recipes brought our family together, and today, we continue her
-              legacy by sharing those same authentic flavours with every home.
-            </p>
-            <Link
-              href="/our-story"
-              className="group mt-6 inline-flex items-center gap-2 rounded-sm border border-accent-600/70 bg-accent-600 px-6 py-2.5 text-base text-white shadow-md shadow-wood/30 transition hover:bg-accent"
-            >
-              Discover Her Legacy
-              <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
-            </Link>
-          </div>
+          <Link
+            href="/our-story"
+            className="group mt-8 inline-flex items-center gap-2 rounded-sm bg-accent-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-accent"
+          >
+            Discover Her Legacy
+            <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </Link>
+        </div>
 
-          {/* what makes it hers */}
-          <ul className="grid gap-8 sm:grid-cols-3 lg:col-span-6 lg:gap-6">
-            {features.map(({ Icon, title, text }) => (
-              <li
-                key={title}
-                className="group px-2 text-center"
-              >
-                <Icon className="mx-auto h-16 w-16 text-accent-600 transition-transform duration-300 group-hover:-translate-y-1" />
-                <h3 className="mt-4 text-base font-bold text-wood">{title}</h3>
-                <span className="mx-auto mt-2 block h-px w-10 bg-accent-600/50" />
-                <p className="mx-auto mt-2 max-w-[15rem] text-sm text-accent-600/90">
-                  {text}
-                </p>
-              </li>
-            ))}
-          </ul>
+        {/* Ajji */}
+        <div className="relative">
+          <Image
+            src="/ajji-cut.png"
+            alt="Ajji, the grandmother whose recipes Ravanduru Stores is built on"
+            width={1296}
+            height={1213}
+            quality={95}
+            className="mx-auto w-full max-w-md drop-shadow-[0_18px_28px_rgba(30,14,10,0.5)] md:ml-auto md:w-[85%] md:max-w-none md:translate-x-[22%]"
+          />
         </div>
       </div>
+
     </section>
   );
 }

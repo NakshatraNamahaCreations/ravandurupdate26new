@@ -18,6 +18,9 @@
   --wood: #3a2a23;       /* dark brown behind the parchment */
   --maroon: #4a2e26;     /* footer band */
   --mud: #744115;        /* the road in the village painting — used for the torn band */
+  --ajji-brown: #432119;  /* sampled from the brushed background behind Meet Ajji */
+  --ajji-cream: #f8ebd9;
+  --legacy-paper: #fbeedc; /* the torn sheet in the Legacy band */
 }
 
 @theme inline {
@@ -36,6 +39,9 @@
   --color-wood: var(--wood);
   --color-maroon: var(--maroon);
   --color-mud: var(--mud);
+  --color-ajji-brown: var(--ajji-brown);
+  --color-ajji-cream: var(--ajji-cream);
+  --color-legacy-paper: var(--legacy-paper);
   --font-sans: var(--font-lato);
   --font-serif: var(--font-cormorant);
   --font-mono: var(--font-geist-mono);
@@ -71,7 +77,7 @@ body {
 
 /* the torn band, coloured from the bottom edge of the village painting */
 .tear-band {
-  background: linear-gradient(to right, #836233 0.0%, #7d5a27 8.3%, #694e1b 16.7%, #4c3d14 25.0%, #483411 33.3%, #533811 41.7%, #814a19 50.0%, #844a17 58.3%, #7f4a1e 66.7%, #8c4c17 75.0%, #914f18 83.3%, #56310b 91.7%, #40290e 100.0%);
+  background: linear-gradient(to right, #87622a 0.0%, #7d581e 8.3%, #5f470e 16.7%, #483d0f 25.0%, #3e300d 33.3%, #583d0f 41.7%, #9e571e 50.0%, #a75b1d 58.3%, #945625 66.7%, #ab5b1f 75.0%, #b25e1e 83.3%, #784010 91.7%, #5d3912 100.0%);
 }
 
 @keyframes bob {

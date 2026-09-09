@@ -100,19 +100,19 @@ export function TornEdge({ side = "top", tone = "earth" }) {
     >
       <defs>
         <linearGradient id={`tear-${side}`} x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0.0%" stopColor="#836233" />
-        <stop offset="8.3%" stopColor="#7d5a27" />
-        <stop offset="16.7%" stopColor="#694e1b" />
-        <stop offset="25.0%" stopColor="#4c3d14" />
-        <stop offset="33.3%" stopColor="#483411" />
-        <stop offset="41.7%" stopColor="#533811" />
-        <stop offset="50.0%" stopColor="#814a19" />
-        <stop offset="58.3%" stopColor="#844a17" />
-        <stop offset="66.7%" stopColor="#7f4a1e" />
-        <stop offset="75.0%" stopColor="#8c4c17" />
-        <stop offset="83.3%" stopColor="#914f18" />
-        <stop offset="91.7%" stopColor="#56310b" />
-        <stop offset="100.0%" stopColor="#40290e" />
+        <stop offset="0.0%" stopColor="#87622a" />
+        <stop offset="8.3%" stopColor="#7d581e" />
+        <stop offset="16.7%" stopColor="#5f470e" />
+        <stop offset="25.0%" stopColor="#483d0f" />
+        <stop offset="33.3%" stopColor="#3e300d" />
+        <stop offset="41.7%" stopColor="#583d0f" />
+        <stop offset="50.0%" stopColor="#9e571e" />
+        <stop offset="58.3%" stopColor="#a75b1d" />
+        <stop offset="66.7%" stopColor="#945625" />
+        <stop offset="75.0%" stopColor="#ab5b1f" />
+        <stop offset="83.3%" stopColor="#b25e1e" />
+        <stop offset="91.7%" stopColor="#784010" />
+        <stop offset="100.0%" stopColor="#5d3912" />
         </linearGradient>
       </defs>
       <path
@@ -149,5 +149,79 @@ export function PaperSeam({ className = "" }) {
         <path fill="var(--paper)" filter="url(#seam-shadow)" d={TEARS.top} />
       </svg>
     </div>
+  );
+}
+
+/* A floral spray: a rosette of petals with a stem of leaves trailing off it, plus a
+   few seeds thrown clear. Drawn in currentColor so it can be tinted per section. */
+export function FloralSpray({ className = "" }) {
+  const LEAF = "M0 0C11 -9 27 -9 38 0C27 9 11 9 0 0Z";
+  const petals = [
+    [96, 84, 168, 1.25],
+    [96, 84, 205, 1.05],
+    [96, 84, 243, 0.95],
+    [96, 84, 300, 1.1],
+    [96, 84, 338, 0.9],
+    [96, 84, 20, 1.15],
+    [96, 84, 120, 0.85],
+  ];
+  const along = [
+    [150, 92, 340, 0.72],
+    [176, 78, 22, 0.62],
+    [206, 96, 342, 0.58],
+    [236, 80, 24, 0.5],
+    [266, 97, 344, 0.44],
+    [296, 84, 20, 0.36],
+    [324, 95, 346, 0.3],
+  ];
+  const seeds = [
+    [352, 88, 3.4],
+    [370, 78, 2.4],
+    [386, 92, 1.9],
+    [402, 82, 1.4],
+    [64, 108, 2.6],
+    [44, 96, 1.8],
+  ];
+
+  return (
+    <svg viewBox="0 0 420 170" aria-hidden className={className} fill="currentColor">
+      {/* the stem the leaves sit on */}
+      <path
+        d="M104 90C150 96 200 84 250 90C300 96 330 88 348 86"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+      {[...petals, ...along].map(([x, y, a, sc], i) => (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${a}) scale(${sc})`}>
+          <path d={LEAF} />
+        </g>
+      ))}
+      {seeds.map(([x, y, r], i) => (
+        <circle key={`s${i}`} cx={x} cy={y} r={r} />
+      ))}
+      {/* a couple of buds curling up out of the rosette */}
+      <path
+        d="M96 84C88 66 92 48 108 38"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+      <g transform="translate(108 38) rotate(285) scale(0.7)">
+        <path d={LEAF} />
+      </g>
+      <path
+        d="M96 84C82 96 66 100 52 96"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+    </svg>
   );
 }

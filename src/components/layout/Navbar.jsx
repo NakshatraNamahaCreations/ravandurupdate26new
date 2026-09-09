@@ -13,8 +13,6 @@ import {
   UserIcon,
 } from "@/components/icons";
 
-const CART_COUNT = 2;
-
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +46,7 @@ export default function Navbar() {
               width={288}
               height={288}
               quality={100}
-              priority
+              loading="eager"
               className="size-full object-contain p-px"
             />
           </span>
@@ -97,15 +95,10 @@ export default function Navbar() {
 
           <Link
             href="/cart"
-            aria-label={`Cart, ${CART_COUNT} items`}
+            aria-label="Cart"
             className="relative p-1 transition hover:text-accent"
           >
             <CartIcon className="size-5" />
-            {CART_COUNT > 0 && (
-              <span className="absolute -top-1 -right-1.5 grid size-4.5 place-items-center rounded-full bg-accent text-[11px] leading-none font-semibold text-brand">
-                {CART_COUNT}
-              </span>
-            )}
           </Link>
 
           <Link

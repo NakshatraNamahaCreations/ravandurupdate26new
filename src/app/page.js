@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import AjjiSection from "@/components/sections/AjjiSection";
-import BringItHomeSection from "@/components/sections/BringItHomeSection";
+import KitchenSection from "@/components/sections/KitchenSection";
+import LegacySection from "@/components/sections/LegacySection";
 import ProductShowcase from "@/components/sections/ProductShowcase";
 import VillageSection from "@/components/sections/VillageSection";
 
@@ -13,22 +14,22 @@ export default function Home() {
       <section className="relative bg-ink pt-24">
         <div className="absolute inset-x-0 top-0 h-24 overflow-hidden">
           <Image
-            src="/b1.png"
+            src="/hero-banner.png"
             alt=""
             aria-hidden
             fill
-            priority
+            loading="eager"
             sizes="100vw"
             className="scale-110 object-cover object-[center_top] blur-lg brightness-[0.55]"
           />
         </div>
 
-        <div className="relative flex aspect-[1772/887] min-h-[420px] w-full items-end justify-center overflow-hidden">
+        <div className="relative flex aspect-[2560/1256] min-h-[420px] w-full items-end justify-center overflow-hidden">
           <Image
-            src="/b1.png"
+            src="/hero-banner.png"
             alt="Grandmother frying chakli over a wood fire while her grandchildren watch"
             fill
-            priority
+            preload
             sizes="100vw"
             className="object-cover object-[center_top]"
           />
@@ -60,8 +61,9 @@ export default function Home() {
 
       <VillageSection />
       <AjjiSection />
+      <LegacySection />
       <ProductShowcase />
-      <BringItHomeSection />
+      <KitchenSection />
     </>
   );
 }
